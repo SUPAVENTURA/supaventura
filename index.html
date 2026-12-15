@@ -109,6 +109,7 @@
 <a href="sound-healing.html" data-en="Sound Healing" data-es="Sanación Sonora">Sound Healing</a>
 <a href="punta-del-este-2027.html" data-en="Punta del Este 2027" data-es="Punta del Este 2027" style="color: var(--ocean); font-weight:500;">Punta del Este 2027</a>
 <a href="costa-rica-2027.html" data-en="Costa Rica 2027" data-es="Costa Rica 2027" style="color: var(--orange); font-weight:500;">Costa Rica 2027</a>
+<a href="surf-week.html" data-en="Surf Week" data-es="Surf Week">Surf Week</a>
 </nav>
 <div class="header-actions">
 <a href="https://wa.me/50683941825?text=Hi%20Juli!%20I'd%20like%20to%20know%20more%20about%20your%20experiences." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-es="WhatsApp">WhatsApp</a>
@@ -166,6 +167,24 @@
     </div>
     <div class="cr-banner-img">
       <img src="assets/img/costa-rica-2027/cabana-hamaca.jpg" alt="Jungle cabin with hammock — SUP Aventura surf week in Santa Teresa, Costa Rica" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- SURF WEEK (FLEXIBLE) BANNER -->
+<section class="cr-banner pde-banner sa-reveal" id="surf-week">
+  <div class="cr-banner-inner">
+    <div class="cr-banner-text">
+      <span class="mono section-label" data-en="Any week of the year · Your dates 🏄" data-es="Cualquier semana del año · Tus fechas 🏄">Any week of the year · Your dates 🏄</span>
+      <h2 data-en="Surf Week · Santa Teresa" data-es="Surf Week · Santa Teresa">Surf Week · Santa Teresa</h2>
+      <p data-en="Can't make the group trip dates? Choose your own week: 7 nights, 5 surf lessons, yoga and cacao with Juli. From $790." data-es="¿No podés en las fechas del viaje grupal? Elegí tu semana: 7 noches, 5 clases de surf, yoga y cacao con Juli. Desde $790.">Can't make the group trip dates? Choose your own week: 7 nights, 5 surf lessons, yoga and cacao with Juli. From $790.</p>
+      <div class="cr-banner-btns">
+        <a href="surf-week.html" class="btn btn-primary" id="swBtn1">See the packages →</a>
+        <a href="https://wa.me/50683941825?text=Hola%20Juli%21%20SURF%20WEEK%20%F0%9F%8F%84%20Quiero%20info%20del%20paquete%20Surf%20Week%20en%20Santa%20Teresa." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" id="swBtn2">Ask on WhatsApp</a>
+      </div>
+    </div>
+    <div class="cr-banner-img">
+      <img src="assets/img/costa-rica-2027/surf-grupo.jpg" alt="Surf group with their boards in Santa Teresa, Costa Rica" loading="lazy" />
     </div>
   </div>
 </section>
@@ -260,10 +279,10 @@
 </div>
 <div class="exp-card-body">
 <span class="exp-label" data-en="🏄‍♀️ Sunset SUP Yoga" data-es="🏄‍♀️ SUP Yoga al Atardecer">🏄‍♀️ Sunset SUP Yoga</span>
-<p data-en="Around 2 hours of sunset magic on the water. A gentle paddle along the Mal País coast, SUP yoga as the sun goes down &amp; a floating picnic on the boards with fresh fruit, snacks, coconuts and something to toast — beer, wine or whatever you like. No experience needed. 🌅" data-es="Aprox. 2 horas de atardecer sobre el agua. Remada tranquila por la costa de Mal País, SUP yoga mientras baja el sol y un picnic flotando sobre las tablas con frutas frescas, snacks, cocos y algo rico para brindar — cerveza, vino o lo que prefieras. No hace falta experiencia. 🌅">Around 2 hours of sunset magic on the water. A gentle paddle along the Mal País coast, SUP yoga as the sun goes down &amp; a floating picnic on the boards with fresh fruit, snacks, coconuts and something to toast — beer, wine or whatever you like. No experience needed. 🌅</p>
+<p data-en="Around 2 hours of sunset magic on the water. A gentle paddle along the Mal País coast, SUP yoga as the sun goes down &amp; a floating picnic on the boards with fresh fruit, snacks and coconuts. No experience needed. 🌅" data-es="Aprox. 2 horas de atardecer sobre el agua. Remada tranquila por la costa de Mal País, SUP yoga mientras baja el sol y un picnic flotando sobre las tablas con frutas frescas, snacks y cocos. No hace falta experiencia. 🌅">Around 2 hours of sunset magic on the water. A gentle paddle along the Mal País coast, SUP yoga as the sun goes down &amp; a floating picnic on the boards with fresh fruit, snacks and coconuts. No experience needed. 🌅</p>
 <div class="exp-card-footer">
 <div class="exp-price">
-<span class="exp-price-amount">$100</span>
+<span class="exp-price-amount">$75</span>
 <span class="exp-price-note" data-en="per person · boards, class &amp; sunset picnic included" data-es="por persona · tablas, clase y picnic incluidos">per person · boards, class &amp; sunset picnic included</span>
 <a href="sup-yoga.html" class="exp-more" style="margin-top:0.4rem;" data-en="More info" data-es="Más info">More info</a>
 </div>
@@ -609,6 +628,10 @@
     var c2 = document.getElementById('crBtn2');
     if (c1) c1.textContent = lang === 'en' ? 'Discover the trip →' : 'Conocé el viaje →';
     if (c2) c2.textContent = lang === 'en' ? 'Ask on WhatsApp' : 'Consultar por WhatsApp';
+    var s1 = document.getElementById('swBtn1');
+    var s2 = document.getElementById('swBtn2');
+    if (s1) s1.textContent = lang === 'en' ? 'See the packages →' : 'Ver los paquetes →';
+    if (s2) s2.textContent = lang === 'en' ? 'Ask on WhatsApp' : 'Consultar por WhatsApp';
   }
 })();
 </script>
