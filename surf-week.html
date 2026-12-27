@@ -183,6 +183,12 @@
 .cr-house-gallery--six { grid-template-rows: auto; }
 .cr-house-gallery--six img { height: 200px; }
 .cr-hook { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.1rem, 2.2vw, 1.45rem); color: #fff; margin-bottom: 1rem; text-shadow: 0 1px 10px rgba(0,0,0,0.5); }
+.sa-quick { background: var(--cream); padding: 2.8rem 2rem; }
+.sa-quick-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem 1.4rem; text-align: center; }
+.sa-quick-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
+.sa-quick-grid strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--earth); line-height: 1.25; margin-bottom: 0.25rem; }
+.sa-quick-grid p { font-size: 0.88rem; color: var(--cacao); line-height: 1.5; margin: 0; }
+@media (max-width: 760px) { .sa-quick { padding: 2.2rem 1.2rem; } .sa-quick-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -227,6 +233,16 @@
   <div class="cr-info-item"><span>🏄</span><span data-en="All levels welcome" data-es="Todos los niveles">All levels welcome</span></div>
   <div class="cr-info-item"><span>🤍</span><span data-en="Solo, friends or couples" data-es="Sola, con amigas o en pareja">Solo, friends or couples</span></div>
 </div>
+<!-- QUICK FACTS -->
+<section class="sa-quick">
+  <div class="sa-quick-grid">
+    <div><span class="sa-quick-icon">🌊</span><strong data-en="Close to the beach" data-es="Cerca de la playa">Close to the beach</strong><p data-en="About 200 m from the sand" data-es="A unos 200 m de la arena">About 200 m from the sand</p></div>
+    <div><span class="sa-quick-icon">👣</span><strong data-en="All on foot" data-es="Todo caminando">All on foot</strong><p data-en="Cafés, shops and supermarket" data-es="Cafés, tiendas y súper">Cafés, shops and supermarket</p></div>
+    <div><span class="sa-quick-icon">🌴</span><strong data-en="With local people" data-es="Con gente de acá">With local people</strong><p data-en="Surf, stay and boat tour" data-es="El surf, la casa y el tour">Surf, stay and boat tour</p></div>
+    <div><span class="sa-quick-icon">💚</span><strong data-en="Juli hosts you" data-es="Juli te recibe">Juli hosts you</strong><p data-en="She’s with you all week" data-es="Está con vos toda la semana">She’s with you all week</p></div>
+  </div>
+</section>
+
 <section class="cr-section cr-section--earth reveal" id="included">
   <div class="cr-container">
     <div class="cr-center">
@@ -252,6 +268,23 @@
     <figure style="margin:0"><img src="assets/img/surf-week/rudy-surf.jpg" alt="Rudy surfing in Costa Rica" loading="lazy" style="width:100%;height:380px;object-fit:cover;display:block" /><figcaption style="font-size:.8rem;color:var(--cacao);opacity:.7;margin-top:.4rem">Rudy · 📸 @roark.braih</figcaption></figure>
   </div>
 </section>
+<!-- TEAM -->
+<section class="cr-section cr-section--sand reveal">
+  <div class="cr-container">
+    <div class="cr-center">
+      <span class="cr-label" data-en="The people behind your week" data-es="Quiénes hacen tu semana">The people behind your week</span>
+      <h2 class="cr-h2" data-en="Meet the Team" data-es="Conocé al equipo">Meet the Team</h2>
+      <p class="cr-p" data-en="Locals we trust, and Juli as your host." data-es="Gente de acá en la que confiamos, y Juli como anfitriona.">Locals we trust, and Juli as your host.</p>
+    </div>
+    <div class="cr-why-grid">
+      <div class="cr-why-card"><h3 data-en="💚 Juli" data-es="💚 Juli">💚 Juli</h3><p data-en="Your host. From Buenos Aires, she came, loved it and stayed." data-es="Tu anfitriona. Es de Buenos Aires: vino, le encantó y se quedó.">Your host. From Buenos Aires, she came, loved it and stayed.</p></div>
+      <div class="cr-why-card"><h3 data-en="🏄 Marcos &amp; Rudy" data-es="🏄 Marcos y Rudy">🏄 Marcos &amp; Rudy</h3><p data-en="Your surf coaches. Santa Teresa locals." data-es="Tus profes de surf. Locales de Santa Teresa.">Your surf coaches. Santa Teresa locals.</p></div>
+      <div class="cr-why-card"><h3 data-en="🏡 Your stay" data-es="🏡 Tu casa">🏡 Your stay</h3><p data-en="A local place, with Marcos in charge." data-es="Un lugar de locales, con Marcos a cargo.">A local place, with Marcos in charge.</p></div>
+      <div class="cr-why-card"><h3 data-en="🚤 A family from Tambor" data-es="🚤 Una familia de Tambor">🚤 A family from Tambor</h3><p data-en="They run the Isla Tortuga tour (Adventure Week or extra)." data-es="Hacen el tour a Isla Tortuga (Adventure Week o extra).">They run the Isla Tortuga tour (Adventure Week or extra).</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="cr-section cr-section--cream reveal" id="pricing">
   <div class="cr-container cr-center">
     <span class="cr-label" data-en="Choose your package" data-es="Elegí tu paquete">Choose your package</span>
@@ -290,6 +323,7 @@
     <span class="cr-label" data-en="Your Home" data-es="Tu casa">Your Home</span>
     <h2 class="cr-h2" data-en="A Surf Hostel in the Jungle" data-es="Un surf hostel en la jungla">A Surf Hostel in the Jungle</h2>
     <p class="cr-p" data-en="Wooden cabins, hammocks, tropical gardens and a surf school on site. There are always surfers and travelers around, so you never feel alone." data-es="Cabañas de madera, hamacas, jardines tropicales y escuela de surf en el lugar. Siempre hay surfers y viajeros, así que nunca te sentís sola.">Wooden cabins, hammocks, tropical gardens and a surf school on site. There are always surfers and travelers around, so you never feel alone.</p>
+    <p class="cr-p" data-en="Everything is on foot: the beach is about 200 meters away, and you have the supermarket, cafés, restaurants and bars around the corner. No car needed." data-es="Hacés todo caminando: la playa está a unos 200 metros, y tenés súper, cafés, restaurantes y bares a la vuelta. No necesitás auto.">Everything is on foot: the beach is about 200 meters away, and you have the supermarket, cafés, restaurants and bars around the corner. No car needed.</p>
     <div class="cr-room-list">
       <div class="cr-room-item"><div class="cr-room-dot"></div><span data-en="Shared room — included in every package" data-es="Habitación compartida — incluida en todos los paquetes">Shared room — included in every package</span></div>
       <div class="cr-room-item"><div class="cr-room-dot"></div><span data-en="Private room for 2 (you share the bed) — +$150 per person" data-es="Habitación privada de a dos (comparten la cama) — +$150 por persona">Private room for 2 (you share the bed) — +$150 per person</span></div>
@@ -297,6 +331,22 @@
     </div>
   </div>
 </section>
+<!-- HOW IT WORKS -->
+<section class="cr-section cr-section--earth reveal">
+  <div class="cr-container">
+    <div class="cr-center">
+      <span class="cr-label cr-label--lt" data-en="Step by step" data-es="Paso a paso">Step by step</span>
+      <h2 class="cr-h2 cr-h2--lt" data-en="How It Works" data-es="Cómo funciona">How It Works</h2>
+    </div>
+    <div class="cr-why-grid">
+      <div class="cr-why-card"><span class="cr-label">01</span><h3 data-en="Write to us" data-es="Escribinos">Write to us</h3><p data-en="We reply within a day." data-es="Te respondemos en el día.">We reply within a day.</p></div>
+      <div class="cr-why-card"><span class="cr-label">02</span><h3 data-en="Save your spot" data-es="Reservá tu lugar">Save your spot</h3><p data-en="With a $200 deposit." data-es="Con $200 de seña.">With a $200 deposit.</p></div>
+      <div class="cr-why-card"><span class="cr-label">03</span><h3 data-en="Plan it with us" data-es="Lo organizamos con vos">Plan it with us</h3><p data-en="Your dates, your lessons and how to get here." data-es="Tus fechas, tus clases y cómo llegar.">Your dates, your lessons and how to get here.</p></div>
+      <div class="cr-why-card"><span class="cr-label">04</span><h3 data-en="Just show up" data-es="Vení">Just show up</h3><p data-en="Pay the balance when you arrive." data-es="El saldo lo pagás al llegar.">Pay the balance when you arrive.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="cr-section cr-section--sand reveal">
   <div class="cr-container" style="max-width:760px;">
     <span class="cr-label" data-en="Questions" data-es="Preguntas">Questions</span>

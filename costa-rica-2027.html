@@ -237,6 +237,12 @@
 .cr-house-gallery--six { grid-template-rows: auto; }
 .cr-house-gallery--six img { height: 200px; }
 .cr-hook { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.1rem, 2.2vw, 1.45rem); color: #fff; margin-bottom: 1rem; text-shadow: 0 1px 10px rgba(0,0,0,0.5); }
+.sa-quick { background: var(--cream); padding: 2.8rem 2rem; }
+.sa-quick-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem 1.4rem; text-align: center; }
+.sa-quick-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
+.sa-quick-grid strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--earth); line-height: 1.25; margin-bottom: 0.25rem; }
+.sa-quick-grid p { font-size: 0.88rem; color: var(--cacao); line-height: 1.5; margin: 0; }
+@media (max-width: 760px) { .sa-quick { padding: 2.2rem 1.2rem; } .sa-quick-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -293,6 +299,16 @@
   <div class="cr-info-item"><span>🍽️</span><span data-en="All meals included" data-es="Todas las comidas incluidas">All meals included</span></div>
 </div>
 
+<!-- QUICK FACTS -->
+<section class="sa-quick">
+  <div class="sa-quick-grid">
+    <div><span class="sa-quick-icon">🌊</span><strong data-en="Close to the beach" data-es="Cerca de la playa">Close to the beach</strong><p data-en="About 200 m from the sand" data-es="A unos 200 m de la arena">About 200 m from the sand</p></div>
+    <div><span class="sa-quick-icon">👣</span><strong data-en="All on foot" data-es="Todo caminando">All on foot</strong><p data-en="Cafés, shops and supermarket" data-es="Cafés, tiendas y súper">Cafés, shops and supermarket</p></div>
+    <div><span class="sa-quick-icon">🌴</span><strong data-en="With local people" data-es="Con gente de acá">With local people</strong><p data-en="Surf, stay and boat tour" data-es="El surf, la casa y el tour">Surf, stay and boat tour</p></div>
+    <div><span class="sa-quick-icon">💚</span><strong data-en="Juli hosts you" data-es="Juli te recibe">Juli hosts you</strong><p data-en="She’s with you all week" data-es="Está con vos toda la semana">She’s with you all week</p></div>
+  </div>
+</section>
+
 <!-- MORE THAN A VACATION -->
 <section class="cr-section cr-section--cream reveal" id="experience">
   <div class="cr-more-inner cr-center">
@@ -334,6 +350,23 @@
         <p class="cr-p" data-en="I live in Santa Teresa and I want to share the magic of this place with women ready for adventure." data-es="Vivo en Santa Teresa y quiero compartir la magia de este lugar con mujeres listas para vivir una aventura.">I live in Santa Teresa and I want to share the magic of this place with women ready for adventure.</p>
         <a href="https://wa.me/50683941825?text=Hola%20Juli%21%20TERESA%20%F0%9F%8C%B4%20Quiero%20info%20del%20viaje%20a%20Costa%20Rica%20en%20Semana%20Santa%20%2820%20al%2027%20de%20marzo%29." class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-top:1rem;" id="juliBtn">Message Juli →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="cr-section cr-section--sand reveal">
+  <div class="cr-container">
+    <div class="cr-center">
+      <span class="cr-label" data-en="The people behind your week" data-es="Quiénes hacen tu semana">The people behind your week</span>
+      <h2 class="cr-h2" data-en="Meet the Team" data-es="Conocé al equipo">Meet the Team</h2>
+      <p class="cr-p" data-en="Locals we trust, and Juli as your host." data-es="Gente de acá en la que confiamos, y Juli como anfitriona.">Locals we trust, and Juli as your host.</p>
+    </div>
+    <div class="cr-why-grid">
+      <div class="cr-why-card"><h3 data-en="💚 Juli" data-es="💚 Juli">💚 Juli</h3><p data-en="Your host. From Buenos Aires, she came, loved it and stayed." data-es="Tu anfitriona. Es de Buenos Aires: vino, le encantó y se quedó.">Your host. From Buenos Aires, she came, loved it and stayed.</p></div>
+      <div class="cr-why-card"><h3 data-en="🏄 Marcos &amp; Rudy" data-es="🏄 Marcos y Rudy">🏄 Marcos &amp; Rudy</h3><p data-en="Your surf coaches. Santa Teresa locals." data-es="Tus profes de surf. Locales de Santa Teresa.">Your surf coaches. Santa Teresa locals.</p></div>
+      <div class="cr-why-card"><h3 data-en="🏡 Your stay" data-es="🏡 Tu casa">🏡 Your stay</h3><p data-en="A local place, with Marcos in charge." data-es="Un lugar de locales, con Marcos a cargo.">A local place, with Marcos in charge.</p></div>
+      <div class="cr-why-card"><h3 data-en="🚤 A family from Tambor" data-es="🚤 Una familia de Tambor">🚤 A family from Tambor</h3><p data-en="They take you to Isla Tortuga on their boat tour." data-es="Te llevan a Isla Tortuga en su tour.">They take you to Isla Tortuga on their boat tour.</p></div>
     </div>
   </div>
 </section>
@@ -492,6 +525,22 @@
     <p style="text-align:center; font-size:0.95rem; margin:1rem 0;"><a href="surf-week.html" style="color:var(--orange); text-decoration:underline;" data-en="Can’t make those dates? Pick your own week in Santa Teresa" data-es="¿No podés en esas fechas? Elegí tu propia semana en Santa Teresa">Can’t make those dates? Pick your own week in Santa Teresa</a></p>
     <p style="text-align:center; font-size:0.8rem; color: var(--cacao); opacity:0.6; margin-bottom:0.5rem;" data-en="All prices in USD" data-es="Todos los precios en USD">All prices in USD</p>
     <p class="cr-pricing-note" data-en="Reserve your place with a $500 deposit. Balance paid upon arrival. Payment plans available — ask us. The deposit is non-refundable. In case of a major emergency, a credit toward a future experience may be considered." data-es="Reservá tu lugar con $500 de depósito. El saldo se abona al llegar. Planes de pago disponibles — consultanos. El depósito no es reembolsable. En caso de emergencia mayor, se puede considerar un crédito para una experiencia futura.">Reserve your place with a $500 deposit. Balance paid upon arrival. Payment plans available — ask us. The deposit is non-refundable. In case of a major emergency, a credit toward a future experience may be considered.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="cr-section cr-section--earth reveal">
+  <div class="cr-container">
+    <div class="cr-center">
+      <span class="cr-label cr-label--lt" data-en="Step by step" data-es="Paso a paso">Step by step</span>
+      <h2 class="cr-h2 cr-h2--lt" data-en="How It Works" data-es="Cómo funciona">How It Works</h2>
+    </div>
+    <div class="cr-why-grid">
+      <div class="cr-why-card"><span class="cr-label">01</span><h3 data-en="Write to us" data-es="Escribinos">Write to us</h3><p data-en="We reply within a day." data-es="Te respondemos en el día.">We reply within a day.</p></div>
+      <div class="cr-why-card"><span class="cr-label">02</span><h3 data-en="Save your spot" data-es="Reservá tu lugar">Save your spot</h3><p data-en="With a $500 deposit. Come alone or with friends." data-es="Con $500 de depósito. Vení sola o con amigas.">With a $500 deposit. Come alone or with friends.</p></div>
+      <div class="cr-why-card"><span class="cr-label">03</span><h3 data-en="Plan it with us" data-es="Lo organizamos con vos">Plan it with us</h3><p data-en="We help you with flights and how to get here." data-es="Te ayudamos con los vuelos y cómo llegar.">We help you with flights and how to get here.</p></div>
+      <div class="cr-why-card"><span class="cr-label">04</span><h3 data-en="Just show up" data-es="Vení">Just show up</h3><p data-en="Pay the balance when you arrive." data-es="El saldo lo pagás al llegar.">Pay the balance when you arrive.</p></div>
+    </div>
   </div>
 </section>
 
