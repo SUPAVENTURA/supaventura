@@ -84,6 +84,13 @@
 .letters input[type=email] { flex-basis: 260px; }
 .letters input::placeholder { color: var(--cacao); opacity: 0.65; }
 .letters input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.letters-topics { flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+.letters-topics label { cursor: pointer; }
+.letters .letters-topics input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; flex: none; }
+.letters-topics span { display: block; padding: 0.55rem 1.1rem; border: 1px solid rgba(61,43,31,0.3); border-radius: 999px; font-size: 0.95rem; color: var(--earth); }
+.letters-topics input:checked + span { background: var(--sand); border-color: var(--orange); }
+.letters-topics input:checked + span::before { content: '✓ '; color: var(--orange); }
+.letters-topics input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
 .letters .letters-note { font-size: 0.88rem; margin: 1.2rem auto 0; }
 @media (max-width: 600px) { .letters form { flex-direction: column; } .letters input, .letters input[type=email] { flex: none; width: 100%; } }
 
@@ -274,15 +281,18 @@
 <!-- QUIÉN SOY -->
 <section class="letters sa-reveal" id="cartas">
   <span class="mono section-label" data-en="Letters from Santa Teresa" data-es="Cartas desde Santa Teresa">Letters from Santa Teresa</span>
-  <h2 data-en="Be the first to hear about our next trip" data-es="Enterate primero del próximo viaje">Be the first to hear about our next trip</h2>
-  <p data-en="I'll write when we open a new one, and now and then share a bit of life here." data-es="Te escribo cuando abrimos uno nuevo y, cada tanto, te cuento algo de acá.">I'll write when we open a new one, and now and then share a bit of life here.</p>
+  <h2 data-en="Hear about it first" data-es="Enterate primero">Hear about it first</h2>
   <!-- PENDIENTE: action de MailerLite (no publicar sin esto) -->
   <form id="lettersForm" action="" method="post">
+    <div class="letters-topics">
+      <label><input type="checkbox" name="topics" value="viajes" checked /><span data-en="Trips" data-es="Viajes">Trips</span></label>
+      <label><input type="checkbox" name="topics" value="experiencias" checked /><span data-en="Yoga, cacao &amp; sound healing" data-es="Yoga, cacao y sound healing">Yoga, cacao &amp; sound healing</span></label>
+    </div>
     <input type="text" name="fields[name]" id="lettersName" autocomplete="given-name" aria-label="Your name" placeholder="Your name" />
     <input type="email" name="fields[email]" id="lettersEmail" autocomplete="email" required aria-label="Your email" placeholder="Your email" />
     <button type="submit" class="btn btn-primary" data-en="Add me" data-es="Sumame">Add me</button>
   </form>
-  <p class="letters-note" data-en="Just a few emails, and you can unsubscribe anytime." data-es="Pocos mails, y te podés dar de baja cuando quieras.">Just a few emails, and you can unsubscribe anytime.</p>
+  <p class="letters-note" data-en="One email a month. Unsubscribe anytime." data-es="Un mail por mes. Te das de baja cuando quieras.">One email a month. Unsubscribe anytime.</p>
 </section>
 
 <section class="about sa-reveal" id="about" style="padding:clamp(4rem,8vw,7rem) 0;">
