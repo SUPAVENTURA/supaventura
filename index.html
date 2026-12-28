@@ -68,6 +68,12 @@
   .cr-banner-img { height: 220px; }
 }
 
+/* ===== VENÍ SOLA O CON AMIGAS ===== */
+.solo-strip { background: var(--cream); padding: clamp(3rem, 6vw, 4.5rem) 1.5rem; text-align: center; }
+.solo-strip .section-label { color: var(--orange); }
+.solo-strip h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--earth); margin: 0.5rem 0 1rem; }
+.solo-strip p { max-width: 540px; margin: 0 auto 1.6rem; color: var(--cacao); font-size: 1.05rem; line-height: 1.75; opacity: 1; }
+
 /* ===== COMMUNITY (SUP Aventura) ===== */
 .community-section { background: var(--sand); padding: clamp(4rem, 8vw, 7rem) 0; }
 .community-section h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--earth); margin: 0.5rem 0 1rem; }
@@ -133,6 +139,14 @@
 <a href="#experiences" class="btn btn-outline" data-en="See Experiences ↓" data-es="Ver experiencias ↓">See Experiences ↓</a>
 </div>
 </div>
+</section>
+
+<!-- VENÍ SOLA O CON AMIGAS -->
+<section class="solo-strip sa-reveal" id="solo">
+  <span class="mono section-label" data-en="Our trips" data-es="Nuestros viajes">Our trips</span>
+  <h2 data-en="Come solo or with friends" data-es="Podés venir sola o con amigas">Come solo or with friends</h2>
+  <p data-en="Small groups, all levels. Never surfed or paddled before? You'll start with us." data-es="Grupos chicos, todos los niveles. Si nunca surfeaste ni remaste, empezás con nosotros.">Small groups, all levels. Never surfed or paddled before? You'll start with us.</p>
+  <a href="https://wa.me/50683941825?text=Hi%20Juli%21%20I%27d%20like%20to%20know%20more%20about%20your%20trips." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" id="soloBtn">Ask me about the trips</a>
 </section>
 
 <!-- PUNTA DEL ESTE 2027 BANNER -->
@@ -649,6 +663,11 @@
     var s2 = document.getElementById('swBtn2');
     if (s1) s1.textContent = lang === 'en' ? 'See the packages →' : 'Ver los paquetes →';
     if (s2) s2.textContent = lang === 'en' ? 'Ask on WhatsApp' : 'Consultar por WhatsApp';
+    var v1 = document.getElementById('soloBtn');
+    if (v1) {
+      v1.textContent = lang === 'en' ? 'Ask me about the trips' : 'Preguntame por los viajes';
+      v1.href = 'https://wa.me/50683941825?text=' + encodeURIComponent(lang === 'en' ? "Hi Juli! I'd like to know more about your trips." : 'Hola Juli! Quiero saber más de los viajes.');
+    }
     var d1 = document.getElementById('dlBtn1');
     if (d1) d1.textContent = lang === 'en' ? 'Tell me about the next one →' : 'Avisame de la próxima →';
   }
