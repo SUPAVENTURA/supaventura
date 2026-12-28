@@ -50,10 +50,11 @@
   var Q = [
     { id: 'want', en: 'What do you feel like doing?', es: 'Qué tenés ganas de hacer?', o: [
       ['surf', 'Surf, jungle and adventure', 'Surf, jungla y aventura'],
+      ['better', 'I already surf, I want to improve', 'Ya surfeo, quiero avanzar'],
       ['sup', 'Paddling and sunsets', 'Remar y ver atardeceres'],
       ['yoga', 'Yoga, on land or on the water', 'Yoga, en tierra o en el agua'],
-      ['moon', 'Ceremonies: cacao, full moon, new moon', 'Ceremonias: cacao, luna llena, luna nueva'],
-      ['all', 'A bit of everything', 'Un poco de todo'] ] },
+      ['moon', 'Cacao and moon ceremonies', 'Ceremonias de cacao y luna'],
+      ['me', 'A moment for myself', 'Un momento para mí'] ] },
     { id: 'time', en: 'How much time do you have?', es: 'Cuánto tiempo tenés?', o: [
       ['day', 'A few hours or a day', 'Unas horas o un día'],
       ['days', 'A long weekend', 'Un finde largo'],
@@ -87,6 +88,15 @@
     sup: { img: 'assets/img/sup.jpeg', url: 'sup-yoga.html',
       en: ['Sunset SUP yoga', 'Mal País · $75 per person', 'Two hours on the water, boards included.'],
       es: ['SUP yoga al atardecer', 'Mal País · $75 por persona', 'Dos horas en el agua, con tablas incluidas.'] },
+    video: { img: 'assets/img/costa-rica-2027/video-analisis.jpg', url: 'surf-week.html',
+      en: ['A week to improve your surf', 'Your dates · from $790', 'Five lessons with video analysis: you watch your waves and get back in knowing what to work on.'],
+      es: ['Una semana para avanzar', 'Tus fechas · desde $790', 'Cinco clases con videoanálisis: ves tus olas y volvés al agua sabiendo qué trabajar.'] },
+    soul: { img: 'assets/img/costa-rica-2027/deck-hamacas.jpg', url: 'surf-week.html',
+      en: ['Surf & Soul, a week for you', 'Your dates · $890', 'Surf, yoga, sound healing with oracle cards and a closing cacao ceremony.'],
+      es: ['Surf & Soul, una semana para vos', 'Tus fechas · $890', 'Surf, yoga, sound healing con oráculos y una ceremonia de cacao para cerrar.'] },
+    sound: { img: 'assets/img/another ceremony.jpeg', url: 'sound-healing.html',
+      en: ['Sound healing with oracle cards', 'Santa Teresa · $80 for 1 or 2 people', ST.en],
+      es: ['Sound healing con oráculos', 'Santa Teresa · $80 para 1 o 2 personas', 'Privado, en la playa o donde te estés quedando.'] },
     week: { img: 'assets/img/costa-rica-2027/cabana-hamaca.jpg', url: 'surf-week.html',
       en: ['Your own week in Santa Teresa', 'Your dates · from $790', 'Surf, yoga and cacao, whenever you want.'],
       es: ['Tu semana en Santa Teresa', 'Tus fechas · desde $790', 'Surf, yoga y cacao, cuando vos quieras.'] }
@@ -102,13 +112,15 @@
   function el(tag, props, text) { var n = document.createElement(tag); for (var k in props || {}) n.setAttribute(k, props[k]); if (text != null) n.textContent = text; return n; }
   function pick() {
     var w = ans.want, t = ans.time, p = ans.where;
-    if (t === 'week') return p === 'cr' ? 'week' : 'easter';
+    if (w === 'better') return 'video';
+    if (t === 'week') return w === 'me' ? 'soul' : p === 'cr' ? 'week' : 'easter';
+    if (p === 'ar' && (w === 'moon' || w === 'me')) return 'moon';
     if (t === 'days' && p !== 'cr') {
       if (puntaOpen && (p === 'ar' || w === 'sup')) return 'punta';
-      return p === 'ar' ? (w === 'moon' ? 'moon' : 'delta') : 'week';
+      return p === 'ar' ? 'delta' : w === 'me' ? 'soul' : 'week';
     }
-    if (p === 'ar') return w === 'moon' ? 'moon' : 'delta';
-    return { surf: 'sup', sup: 'sup', yoga: 'yoga', moon: 'cacao', all: 'cacao' }[w];
+    if (p === 'ar') return 'delta';
+    return { surf: 'sup', sup: 'sup', yoga: 'yoga', moon: 'cacao', me: 'sound' }[w];
   }
   function label(q, v) { return q.o.filter(function (o) { return [].concat(v).indexOf(o[0]) > -1; }).map(function (o) { return lang === 'en' ? o[1] : o[2]; }).join(', '); }
 
