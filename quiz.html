@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Which Trip Is For You? | SUP Aventura</title>
+<meta name="description" content="Five quick questions to find your trip: surf in Santa Teresa, SUP in Punta del Este, or a week on your own dates. Come solo or with friends." />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+.qz-top { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 0 auto; padding: 1.2rem 1.5rem 0; }
+.qz-top img { height: 52px; }
+.qz-top .lang-toggle { color: var(--cacao); border-color: var(--cacao); }
+.qz { max-width: 640px; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; min-height: 82vh; }
+.qz-bar { height: 3px; background: var(--mist); border-radius: 3px; margin-bottom: 2.2rem; overflow: hidden; }
+.qz-bar span { display: block; height: 100%; width: 0; background: var(--orange); transition: width .3s ease; }
+.qz .mono { color: var(--orange); }
+.qz h1, .qz h2 { font-family: var(--font-serif); font-weight: 300; line-height: 1.12; font-size: clamp(2.1rem, 7vw, 3.1rem); color: var(--earth); margin: .5rem 0 .8rem; text-wrap: balance; }
+.qz h1:focus, .qz h2:focus { outline: none; }
+.qz p { color: var(--cacao); font-size: 1.05rem; opacity: 1; margin: 0 0 1.4rem; }
+.qz-cover { width: 100%; height: clamp(220px, 42vw, 320px); object-fit: cover; border-radius: 2px; margin-bottom: 1.8rem; }
+.qz-opts { display: grid; gap: .7rem; margin: 1.4rem 0; }
+.qz-opts button { text-align: left; font: inherit; font-size: 1.05rem; line-height: 1.4; color: var(--earth); background: #fff; border: 1px solid rgba(61,43,31,.2); border-radius: 14px; padding: 1rem 1.2rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.qz-opts button:hover { border-color: var(--orange); }
+.qz-opts button[aria-pressed=true] { background: var(--sand); border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+.qz button:focus-visible, .qz a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.qz-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.4rem; }
+.qz-back { background: none; border: 0; font: inherit; color: var(--cacao); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: .6rem 0; }
+.qz-row .btn[disabled] { opacity: .45; cursor: default; }
+.qz-facts { font-weight: 500; }
+.qz-ans { border-top: 1px solid rgba(61,43,31,.15); padding-top: 1.4rem; margin-top: .4rem; }
+.qz-ans h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.45rem; color: var(--earth); margin: 0 0 .3rem; }
+.qz-ans p { margin-bottom: 1.3rem; }
+</style>
+</head>
+<body>
+<header class="qz-top">
+  <a href="index.html"><img src="assets/img/juli2..png" alt="SUP Aventura" /></a>
+  <button class="lang-toggle" id="langToggle">ES</button>
+</header>
+<main class="qz" id="qz"></main>
+<script>
+(function () {
+  var WA = 'https://wa.me/50683941825?text=';
+  var puntaOpen = new Date() < new Date('2027-01-08T00:00:00-03:00');
+  var Q = [
+    { id: 'who', en: 'Who are you coming with?', es: 'Con quién venís?', o: [
+      ['solo', 'Just me', 'Voy sola'],
+      ['friends', 'With a friend, or a few', 'Con una amiga, o varias'],
+      ['family', 'With my mom, my daughter or my sister', 'Con mi mamá, mi hija o mi hermana'],
+      ['partner', 'With my partner', 'Con mi pareja'],
+      ['unsure', "I don't know yet", 'Todavía no sé'] ] },
+    { id: 'level', en: 'How do you feel on a board?', es: 'Cómo te llevás con la tabla?', o: [
+      ['never', "I've never been on one", 'Nunca me subí a una'],
+      ['once', 'I tried once or twice and loved it', 'Probé una o dos veces y me encantó'],
+      ['rusty', "I used to, but it's been a while", 'Antes sí, pero hace mucho que no'],
+      ['good', 'I go often and want to get better', 'Voy seguido y quiero mejorar'] ] },
+    { id: 'fear', multi: true, en: 'What makes you doubt?', es: 'Qué te hace dudar?', o: [
+      ['alone', 'Not knowing anyone', 'No conocer a nadie'],
+      ['fit', "Being the oldest, or the only beginner", 'Ser la más grande, o la única que no sabe'],
+      ['body', "Not being fit enough", 'Que no me dé el físico'],
+      ['time', 'Finding the time', 'Hacerme el tiempo'],
+      ['money', 'The budget', 'La plata'],
+      ['travel', 'How to get there', 'Cómo llegar'],
+      ['none', "Nothing, I'm in", 'Nada, ya estoy adentro'] ] },
+    { id: 'want', en: 'What are you dreaming of?', es: 'Qué tenés ganas de hacer?', o: [
+      ['surf', 'Surfing and living in the jungle for a week', 'Surfear y vivir una semana en la jungla'],
+      ['sup', 'Paddling, beach and long sunsets', 'Remar, playa y atardeceres largos'],
+      ['calm', 'Yoga, cacao and slowing down', 'Yoga, cacao y bajar un cambio'],
+      ['all', 'A bit of everything', 'Un poco de todo'] ] },
+    { id: 'when', en: 'When could you travel?', es: 'Cuándo podrías viajar?', o: (puntaOpen ? [['jan', 'Now in January', 'Ahora en enero']] : []).concat([
+      ['mar', 'Easter week, in March', 'En Semana Santa, en marzo'],
+      ['own', 'I need to pick my own dates', 'Necesito elegir mis fechas'],
+      ['any', "I'm flexible", 'Me adapto'] ]) }
+  ];
+  var T = {
+    easter: { img: 'assets/img/costa-rica-2027/surf-grupo.jpg', url: 'costa-rica-2027.html',
+      en: ['Santa Teresa, with the girls', 'March 20–27, 2027 · from $1,600', 'A surf week for women in the jungle: surf lessons, yoga, cacao, Isla Tortuga and ATVs, with meals included. You just show up.'],
+      es: ['Santa Teresa, con las chicas', '20 al 27 de marzo, 2027 · desde $1,600', 'Una semana de surf para mujeres en la jungla: clases de surf, yoga, cacao, Isla Tortuga y cuatris, con las comidas incluidas. Vos solo venís.'] },
+    week: { img: 'assets/img/costa-rica-2027/cabana-hamaca.jpg', url: 'surf-week.html',
+      en: ['Your own week in Santa Teresa', 'Any dates you want · from $790', 'You choose the day you arrive and we put your week together: surf lessons, yoga and a closing cacao ceremony. Alone, with friends or as a couple.'],
+      es: ['Tu propia semana en Santa Teresa', 'Las fechas que quieras · desde $790', 'Elegís qué día llegás y armamos tu semana: clases de surf, yoga y una ceremonia de cacao para cerrar. Sola, con amigas o en pareja.'] },
+    punta: { img: 'assets/img/punta/banner.jpg', url: 'punta-del-este-2027.html',
+      en: ['Punta del Este, on the water', 'January 8–11, 2027 · $700', 'Four days of SUP, pilates and sunsets in Uruguay, with the paddle crossing to Isla Gorriti. No experience needed.'],
+      es: ['Punta del Este, arriba del agua', '8 al 11 de enero, 2027 · $700', 'Cuatro días de SUP, pilates y atardeceres en Uruguay, con la travesía a Isla Gorriti. No hace falta experiencia.'] }
+  };
+  var A = {
+    alone: { en: ['Not knowing anyone', 'Many arrive on their own. By the second day you share the table, the boards and the photos.'], es: ['No conocer a nadie', 'Muchas llegan solas. Al segundo día ya comparten la mesa, las tablas y las fotos.'] },
+    fit: { en: ['Being the oldest, or the only beginner', 'We’ve had women in their 20s and in their 60s on the same trip, and there’s always someone trying for the first time.'], es: ['Ser la más grande, o la única que no sabe', 'En un mismo viaje hubo chicas de 20 y mujeres de 60, y siempre hay alguien que prueba por primera vez.'] },
+    body: { en: ['Not being fit enough', 'You go at your own pace. If one day you’d rather stay on the sand, that’s fine too.'], es: ['Que no te dé el físico', 'Vas a tu ritmo. Y si un día preferís quedarte en la arena, también está bien.'] },
+    time: { en: ['Finding the time', 'If the group dates don’t work, with Surf Week you choose when.'], es: ['Hacerte el tiempo', 'Si las fechas del grupo no te dan, con Surf Week elegís vos cuándo.'] },
+    money: { en: ['The budget', 'You book with a deposit and pay the rest when you arrive. Surf Week starts at $790.'], es: ['La plata', 'Reservás con una seña y el resto lo pagás al llegar. Surf Week arranca en $790.'] },
+    travel: { en: ['How to get there', 'We help you with flights and with every step until you’re here.'], es: ['Cómo llegar', 'Te ayudamos con los vuelos y con cada paso hasta que estés acá.'] }
+  };
+  var U = {
+    en: { kick: 'Five quick questions', h: 'Which trip is for you?', p: 'Tell us a bit about you and we’ll show you the one that fits best.', go: 'Start', next: 'Next', back: 'Back', of: ' of ', many: 'Choose as many as you like.', res: 'Your trip', see: 'See the trip', wa: 'Message Juli', again: 'Start again' },
+    es: { kick: 'Cinco preguntas cortitas', h: 'Qué viaje es para vos?', p: 'Contanos un poco de vos y te mostramos el que mejor te queda.', go: 'Empezar', next: 'Seguir', back: 'Volver', of: ' de ', many: 'Podés elegir más de una.', res: 'Tu viaje', see: 'Ver el viaje', wa: 'Escribirle a Juli', again: 'Empezar de nuevo' }
+  };
+  var root = document.getElementById('qz'), step = -1, ans = {}, lang = 'en';
+  try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  if (!U[lang]) lang = 'en';
+
+  function el(tag, props, text) { var n = document.createElement(tag); for (var k in props || {}) n.setAttribute(k, props[k]); if (text != null) n.textContent = text; return n; }
+  function pick() {
+    if (puntaOpen && (ans.when === 'jan' || (ans.want === 'sup' && ans.when === 'any'))) return 'punta';
+    if (ans.when === 'own' || ans.who === 'partner') return 'week';
+    return 'easter';
+  }
+  function label(q, v) { return q.o.filter(function (o) { return [].concat(v).indexOf(o[0]) > -1; }).map(function (o) { return lang === 'en' ? o[1] : o[2]; }).join(', '); }
+
+  function render(focus) {
+    var u = U[lang]; root.innerHTML = ''; document.documentElement.lang = lang;
+    document.getElementById('langToggle').textContent = lang === 'en' ? 'ES' : 'EN';
+    var h;
+    if (step === -1) {
+      root.append(el('img', { 'class': 'qz-cover', src: 'assets/img/punta/grupo.jpg', alt: '' }), el('span', { 'class': 'mono' }, u.kick));
+      h = el('h1', { tabindex: -1 }, u.h); root.append(h, el('p', {}, u.p));
+      var b = el('button', { 'class': 'btn btn-primary' }, u.go); b.onclick = function () { step = 0; render(true); }; root.append(b);
+    } else if (step < Q.length) {
+      var q = Q[step], bar = el('div', { 'class': 'qz-bar' }), s = el('span'); s.style.width = ((step + 1) / Q.length * 100) + '%'; bar.append(s);
+      root.append(bar, el('span', { 'class': 'mono' }, (step + 1) + u.of + Q.length));
+      h = el('h2', { tabindex: -1 }, q[lang]); root.append(h);
+      if (q.multi) root.append(el('p', {}, u.many));
+      var box = el('div', { 'class': 'qz-opts' }), row = el('div', { 'class': 'qz-row' }), nx;
+      q.o.forEach(function (o) {
+        var cur = [].concat(ans[q.id] || []), t = el('button', { type: 'button', 'aria-pressed': cur.indexOf(o[0]) > -1 }, lang === 'en' ? o[1] : o[2]);
+        t.onclick = function () {
+          if (!q.multi) { ans[q.id] = o[0]; step++; render(true); return; }
+          var c = ans[q.id] || [], i = c.indexOf(o[0]);
+          if (i > -1) c.splice(i, 1); else c = o[0] === 'none' ? ['none'] : c.filter(function (x) { return x !== 'none'; }).concat(o[0]);
+          ans[q.id] = c;
+          Array.prototype.forEach.call(box.children, function (n, k) { n.setAttribute('aria-pressed', c.indexOf(q.o[k][0]) > -1); });
+          nx.disabled = !c.length;
+        };
+        box.append(t);
+      });
+      if (q.multi) { nx = el('button', { 'class': 'btn btn-primary' }, u.next); nx.disabled = !(ans[q.id] || []).length; nx.onclick = function () { step++; render(true); }; row.append(nx); }
+      var bk = el('button', { 'class': 'qz-back', type: 'button' }, u.back); bk.onclick = function () { step--; render(true); }; row.append(bk);
+      root.append(box, row);
+    } else {
+      var t = T[pick()], c = t[lang];
+      root.append(el('img', { 'class': 'qz-cover', src: t.img, alt: '' }), el('span', { 'class': 'mono' }, u.res));
+      h = el('h2', { tabindex: -1 }, c[0]); root.append(h, el('p', { 'class': 'qz-facts' }, c[1]), el('p', {}, c[2]));
+      var f = (ans.fear || []).filter(function (x) { return A[x] && !(x === 'time' && t === T.week); });
+      if (f.length) { var d = el('div', { 'class': 'qz-ans' }); f.forEach(function (x) { d.append(el('h3', {}, A[x][lang][0]), el('p', {}, A[x][lang][1])); }); root.append(d); }
+      var msg = (lang === 'en' ? 'Hi Juli! I took the quiz and got: ' : 'Hola Juli! Hice el quiz y me salió: ') + c[0] + '\n\n' + Q.map(function (q) { return '• ' + q[lang] + ' ' + label(q, ans[q.id]); }).join('\n');
+      var r = el('div', { 'class': 'qz-row' });
+      r.append(el('a', { 'class': 'btn btn-primary', href: t.url }, u.see), el('a', { 'class': 'btn btn-whatsapp', href: WA + encodeURIComponent(msg), target: '_blank', rel: 'noopener noreferrer' }, u.wa));
+      var ag = el('button', { 'class': 'qz-back', type: 'button' }, u.again); ag.onclick = function () { step = -1; ans = {}; render(true); }; r.append(ag); root.append(r);
+    }
+    if (focus) { window.scrollTo(0, 0); h.focus({ preventScroll: true }); }
+  }
+  document.getElementById('langToggle').onclick = function () { lang = lang === 'en' ? 'es' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} render(); };
+  render();
+})();
+</script>
+</body>
+</html>
