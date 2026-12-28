@@ -55,14 +55,14 @@
       ['yoga', 'Yoga, on land or on the water', 'Yoga, en tierra o en el agua'],
       ['moon', 'Cacao and moon ceremonies', 'Ceremonias de cacao y luna'],
       ['me', 'A moment for myself', 'Un momento para mí'] ] },
-    { id: 'time', en: 'How much time do you have?', es: 'Cuánto tiempo tenés?', o: [
-      ['day', 'A few hours or a day', 'Unas horas o un día'],
-      ['days', 'A long weekend', 'Un finde largo'],
-      ['week', 'A whole week', 'Una semana entera'] ] },
     { id: 'where', en: 'Where are you?', es: 'Dónde estás?', o: [
       ['ar', 'Argentina or Uruguay', 'Argentina o Uruguay'],
       ['cr', 'Costa Rica', 'Costa Rica'],
-      ['other', 'Somewhere else', 'En otro lugar'] ] }
+      ['other', 'Somewhere else', 'En otro lugar'] ] },
+    { id: 'time', en: 'How much time do you have?', es: 'Cuánto tiempo tenés?', o: [
+      ['day', 'A few hours or a day', 'Unas horas o un día'],
+      ['days', 'A long weekend', 'Un finde largo'],
+      ['week', 'A whole week', 'Una semana entera'] ] }
   ];
   var ST = { en: 'Private, on the beach or where you’re staying.', es: 'Privada, en la playa o donde te estés quedando.' };
   // url = página del plan; sin url, el botón principal es "Avisame de la próxima"
@@ -113,11 +113,12 @@
   function pick() {
     var w = ans.want, t = ans.time, p = ans.where;
     if (w === 'better') return 'video';
+    if (p === 'other') return w === 'surf' || w === 'sup' ? 'easter' : 'soul'; // lejos: solo viajes
     if (t === 'week') return w === 'me' ? 'soul' : p === 'cr' ? 'week' : 'easter';
     if (p === 'ar' && (w === 'moon' || w === 'me')) return 'moon';
     if (t === 'days' && p !== 'cr') {
-      if (puntaOpen && (p === 'ar' || w === 'sup')) return 'punta';
-      return p === 'ar' ? 'delta' : w === 'me' ? 'soul' : 'week';
+      if (puntaOpen) return 'punta';
+      return 'delta';
     }
     if (p === 'ar') return 'delta';
     return { surf: 'sup', sup: 'sup', yoga: 'yoga', moon: 'cacao', me: 'sound' }[w];
@@ -141,7 +142,7 @@
       q.o.forEach(function (o) {
         var cur = [].concat(ans[q.id] || []), t = el('button', { type: 'button', 'aria-pressed': cur.indexOf(o[0]) > -1 }, lang === 'en' ? o[1] : o[2]);
         t.onclick = function () {
-          if (!q.multi) { ans[q.id] = o[0]; step++; render(true); return; }
+          if (!q.multi) { ans[q.id] = o[0]; step++; if (q.id === 'where' && o[0] === 'other') { delete ans.time; step = Q.length; } render(true); return; }
           var c = ans[q.id] || [], i = c.indexOf(o[0]);
           if (i > -1) c.splice(i, 1); else c = o[0] === 'none' ? ['none'] : c.filter(function (x) { return x !== 'none'; }).concat(o[0]);
           ans[q.id] = c;
@@ -158,7 +159,7 @@
       root.append(el('img', { 'class': 'qz-cover', src: t.img, alt: '' }), el('span', { 'class': 'mono' }, u.res));
       h = el('h2', { tabindex: -1 }, c[0]); root.append(h, el('p', { 'class': 'qz-facts' }, c[1]), el('p', {}, c[2]));
       if (t.alt) { var alt = el('p'); alt.append(el('a', { href: t.alt, style: 'text-decoration:underline;text-underline-offset:4px' }, u.alt)); root.append(alt); }
-      var msg = (lang === 'en' ? 'Hi Juli! I took the quiz and got: ' : 'Hola Juli! Hice el quiz y me salió: ') + c[0] + '\n\n' + Q.map(function (q) { return '• ' + q[lang] + ' ' + label(q, ans[q.id]); }).join('\n');
+      var msg = (lang === 'en' ? 'Hi Juli! I took the quiz and got: ' : 'Hola Juli! Hice el quiz y me salió: ') + c[0] + '\n\n' + Q.filter(function (q) { return ans[q.id]; }).map(function (q) { return '• ' + q[lang] + ' ' + label(q, ans[q.id]); }).join('\n');
       var r = el('div', { 'class': 'qz-row' });
       var wa = WA + encodeURIComponent(msg);
       if (t.url) r.append(el('a', { 'class': 'btn btn-primary', href: t.url }, u.see));
