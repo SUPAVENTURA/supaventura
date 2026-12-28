@@ -21,12 +21,13 @@
 .qz h1, .qz h2 { font-family: var(--font-serif); font-weight: 300; line-height: 1.12; font-size: clamp(2.1rem, 7vw, 3.1rem); color: var(--earth); margin: .5rem 0 .8rem; text-wrap: balance; }
 .qz h1:focus, .qz h2:focus { outline: none; }
 .qz p { color: var(--cacao); font-size: 1.05rem; opacity: 1; margin: 0 0 1.4rem; }
-.qz-cover { width: 100%; height: clamp(220px, 42vw, 320px); object-fit: cover; border-radius: 2px; margin-bottom: 1.8rem; }
+.qz-cover { width: 100%; height: clamp(180px, 42vw, 320px); object-fit: cover; border-radius: 2px; margin-bottom: 1.8rem; }
 .qz-opts { display: grid; gap: .7rem; margin: 1.4rem 0; }
 .qz-opts button { text-align: left; font: inherit; font-size: 1.05rem; line-height: 1.4; color: var(--earth); background: #fff; border: 1px solid rgba(61,43,31,.2); border-radius: 14px; padding: 1rem 1.2rem; cursor: pointer; transition: border-color .15s, background .15s; }
 .qz-opts button:hover { border-color: var(--orange); }
 .qz-opts button[aria-pressed=true] { background: var(--sand); border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
 .qz button:focus-visible, .qz a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.qz h1 { margin-bottom: 1.5rem; }
 .qz-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.4rem; }
 .qz-back { background: none; border: 0; font: inherit; color: var(--cacao); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: .6rem 0; }
 .qz-row .btn[disabled] { opacity: .45; cursor: default; }
