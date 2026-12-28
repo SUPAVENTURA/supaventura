@@ -74,6 +74,19 @@
 .solo-strip h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--earth); margin: 0.5rem 0 1rem; }
 .solo-strip p { max-width: 540px; margin: 0 auto 1.6rem; color: var(--cacao); font-size: 1.05rem; line-height: 1.75; opacity: 1; }
 
+/* ===== LISTA DE MAILS ===== */
+.letters { background: var(--cream); padding: clamp(3.5rem, 7vw, 6rem) 1.5rem; text-align: center; }
+.letters .section-label { color: var(--orange); }
+.letters h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--earth); margin: 0.5rem 0 1rem; }
+.letters p { max-width: 520px; margin: 0 auto 1.8rem; color: var(--cacao); font-size: 1.05rem; line-height: 1.75; opacity: 1; }
+.letters form { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; max-width: 720px; margin: 0 auto; }
+.letters input { flex: 1 1 200px; min-width: 0; padding: 0.9rem 1.4rem; font: inherit; font-size: 1rem; color: var(--earth); background: #fff; border: 1px solid rgba(61,43,31,0.25); border-radius: 999px; }
+.letters input[type=email] { flex-basis: 260px; }
+.letters input::placeholder { color: var(--cacao); opacity: 0.65; }
+.letters input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.letters .letters-note { font-size: 0.88rem; margin: 1.2rem auto 0; }
+@media (max-width: 600px) { .letters form { flex-direction: column; } .letters input, .letters input[type=email] { flex: none; width: 100%; } }
+
 /* ===== COMMUNITY (SUP Aventura) ===== */
 .community-section { background: var(--sand); padding: clamp(4rem, 8vw, 7rem) 0; }
 .community-section h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: var(--earth); margin: 0.5rem 0 1rem; }
@@ -259,6 +272,19 @@
 </section>
 
 <!-- QUIÉN SOY -->
+<section class="letters sa-reveal" id="cartas">
+  <span class="mono section-label" data-en="Letters from Santa Teresa" data-es="Cartas desde Santa Teresa">Letters from Santa Teresa</span>
+  <h2 data-en="Be the first to hear about our next trip" data-es="Enterate primero del próximo viaje">Be the first to hear about our next trip</h2>
+  <p data-en="I'll write when we open a new one, and now and then share a bit of life here." data-es="Te escribo cuando abrimos uno nuevo y, cada tanto, te cuento algo de acá.">I'll write when we open a new one, and now and then share a bit of life here.</p>
+  <!-- PENDIENTE: action de MailerLite (no publicar sin esto) -->
+  <form id="lettersForm" action="" method="post">
+    <input type="text" name="fields[name]" id="lettersName" autocomplete="given-name" aria-label="Your name" placeholder="Your name" />
+    <input type="email" name="fields[email]" id="lettersEmail" autocomplete="email" required aria-label="Your email" placeholder="Your email" />
+    <button type="submit" class="btn btn-primary" data-en="Add me" data-es="Sumame">Add me</button>
+  </form>
+  <p class="letters-note" data-en="Just a few emails, and you can unsubscribe anytime." data-es="Pocos mails, y te podés dar de baja cuando quieras.">Just a few emails, and you can unsubscribe anytime.</p>
+</section>
+
 <section class="about sa-reveal" id="about" style="padding:clamp(4rem,8vw,7rem) 0;">
 <div class="container">
 <div class="about__grid">
@@ -663,6 +689,10 @@
     var s2 = document.getElementById('swBtn2');
     if (s1) s1.textContent = lang === 'en' ? 'See the packages →' : 'Ver los paquetes →';
     if (s2) s2.textContent = lang === 'en' ? 'Ask on WhatsApp' : 'Consultar por WhatsApp';
+    [['lettersName','Your name','Tu nombre'],['lettersEmail','Your email','Tu mail']].forEach(function(f) {
+      var i = document.getElementById(f[0]);
+      if (i) { i.placeholder = lang === 'en' ? f[1] : f[2]; i.setAttribute('aria-label', i.placeholder); }
+    });
     var v1 = document.getElementById('soloBtn');
     if (v1) {
       v1.textContent = lang === 'en' ? 'Ask me about the trips' : 'Preguntame por los viajes';
