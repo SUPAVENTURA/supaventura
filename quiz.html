@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Which Trip Is For You? | SUP Aventura</title>
-<meta name="description" content="Five quick questions to find your trip: surf in Santa Teresa, SUP in Punta del Este, or a week on your own dates. Come solo or with friends." />
+<meta name="description" content="Three quick questions to find your trip: surf in Santa Teresa, SUP in Punta del Este, or a week on your own dates. Come solo or with friends." />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,72 +48,54 @@
   var WA = 'https://wa.me/50683941825?text=';
   var puntaOpen = new Date() < new Date('2027-01-08T00:00:00-03:00');
   var Q = [
-    { id: 'who', en: 'Where are you at right now?', es: 'En qué momento estás?', o: [
-      ['nobody', "I want to travel, but I have no one to go with", 'Quiero viajar y no tengo con quién'],
-      ['kids', 'My kids are grown up and now it’s my turn', 'Mis hijos ya son grandes y ahora me toca a mí'],
-      ['new', "I’m starting a new chapter and want something for me", 'Estoy empezando una etapa nueva y quiero algo para mí'],
-      ['world', 'I’ve travelled a lot and want to keep going', 'Ya viajé bastante y quiero seguir viajando'],
-      ['friends', 'I’m coming with friends, my mom or my daughter', 'Vengo con amigas, mi mamá o mi hija'],
-      ['partner', 'I’m coming with my partner', 'Vengo con mi pareja'] ] },
-    { id: 'first', multi: true, en: 'What would you be doing for the first time?', es: 'Qué harías por primera vez?', o: [
-      ['alone', 'Travelling on my own', 'Viajar sola'],
-      ['plane', 'Taking a plane by myself', 'Subirme sola a un avión'],
-      ['abroad', 'Leaving my country', 'Salir de mi país'],
-      ['board', 'Getting on a board', 'Subirme a una tabla'],
-      ['snorkel', 'Snorkeling', 'Hacer snorkel'],
-      ['none', 'None of these, I’ve done them all', 'Nada de esto, ya lo hice'] ] },
-    { id: 'fear', multi: true, en: 'What makes you doubt?', es: 'Qué te hace dudar?', o: [
-      ['alone', 'Arriving and not knowing anyone', 'Llegar y no conocer a nadie'],
-      ['fit', 'Not fitting in, or being the oldest', 'No encajar, o ser la más grande'],
-      ['body', 'Not being fit enough, or not knowing how', 'Que no me dé el físico, o no saber'],
-      ['travel', 'The journey: flights, connections, getting there', 'El viaje en sí: el avión, las conexiones, llegar'],
+    { id: 'who', en: 'Which one is you?', es: 'Cuál sos?', o: [
+      ['nobody', 'I have no one to travel with', 'No tengo con quién viajar'],
+      ['kids', 'My kids are grown, now it’s my turn', 'Mis hijos ya crecieron, ahora yo'],
+      ['new', 'I’m starting a new chapter', 'Empiezo una etapa nueva'],
+      ['world', 'I love travelling, I want more', 'Me encanta viajar, quiero más'],
+      ['friends', 'I’m coming with friends', 'Voy con amigas'],
+      ['partner', 'I’m coming with my partner', 'Voy con mi pareja'] ] },
+    { id: 'fear', en: 'What’s stopping you?', es: 'Qué te frena?', o: [
+      ['alone', 'Going alone', 'Ir sola'],
+      ['body', 'I’ve never surfed', 'Nunca surfeé'],
+      ['travel', 'The flight, getting there', 'El avión, cómo llegar'],
       ['time', 'The dates', 'Las fechas'],
       ['money', 'The budget', 'La plata'],
-      ['none', "Nothing, I'm in", 'Nada, ya estoy adentro'] ] },
-    { id: 'want', en: 'What are you dreaming of?', es: 'Qué tenés ganas de hacer?', o: [
-      ['surf', 'Surfing and living in the jungle for a week', 'Surfear y vivir una semana en la jungla'],
-      ['sup', 'Paddling, beach and long sunsets', 'Remar, playa y atardeceres largos'],
-      ['calm', 'Yoga, cacao and slowing down', 'Yoga, cacao y bajar un cambio'],
-      ['all', 'A bit of everything', 'Un poco de todo'] ] },
-    { id: 'when', en: 'When could you travel?', es: 'Cuándo podrías viajar?', o: (puntaOpen ? [['jan', 'Now in January', 'Ahora en enero']] : []).concat([
-      ['mar', 'Easter week, in March', 'En Semana Santa, en marzo'],
-      ['own', 'I need to pick my own dates', 'Necesito elegir mis fechas'],
-      ['any', "I'm flexible", 'Me adapto'] ]) }
+      ['none', 'Nothing!', 'Nada!'] ] },
+    { id: 'when', en: 'When?', es: 'Cuándo?', o: (puntaOpen ? [['jan', 'Now, in January', 'Ahora en enero']] : []).concat([
+      ['mar', 'March', 'Marzo'],
+      ['own', 'I’ll pick my dates', 'Elijo yo la fecha'],
+      ['any', 'I’m flexible', 'Me adapto'] ]) }
   ];
   var T = {
     easter: { img: 'assets/img/costa-rica-2027/surf-grupo.jpg', url: 'costa-rica-2027.html',
-      en: ['Santa Teresa, with the girls', 'March 20–27, 2027 · from $1,600', 'A surf week for women in the jungle: surf lessons, yoga, cacao, Isla Tortuga and ATVs, with meals included. You just show up.'],
-      es: ['Santa Teresa, con las chicas', '20 al 27 de marzo, 2027 · desde $1,600', 'Una semana de surf para mujeres en la jungla: clases de surf, yoga, cacao, Isla Tortuga y cuatris, con las comidas incluidas. Vos solo venís.'] },
+      en: ['Santa Teresa, with the girls', 'March 20–27 · from $1,600', 'A week of surf, yoga and jungle. Meals included.'],
+      es: ['Santa Teresa, con las chicas', '20 al 27 de marzo · desde $1,600', 'Una semana de surf, yoga y jungla. Comidas incluidas.'] },
     week: { img: 'assets/img/costa-rica-2027/cabana-hamaca.jpg', url: 'surf-week.html',
-      en: ['Your own week in Santa Teresa', 'Any dates you want · from $790', 'You choose the day you arrive and we put your week together: surf lessons, yoga and a closing cacao ceremony. On your own, with friends or as a couple.'],
-      es: ['Tu propia semana en Santa Teresa', 'Las fechas que quieras · desde $790', 'Elegís qué día llegás y armamos tu semana: clases de surf, yoga y una ceremonia de cacao para cerrar. Sola, con amigas o en pareja.'] },
+      en: ['Your own week in Santa Teresa', 'Your dates · from $790', 'Surf, yoga and cacao, whenever you want.'],
+      es: ['Tu semana en Santa Teresa', 'Tus fechas · desde $790', 'Surf, yoga y cacao, cuando vos quieras.'] },
     punta: { img: 'assets/img/punta/banner.jpg', url: 'punta-del-este-2027.html',
-      en: ['Punta del Este, on the water', 'January 8–11, 2027 · $700', 'Four days of SUP, pilates and sunsets in Uruguay, with the paddle crossing to Isla Gorriti. No experience needed.'],
-      es: ['Punta del Este, arriba del agua', '8 al 11 de enero, 2027 · $700', 'Cuatro días de SUP, pilates y atardeceres en Uruguay, con la travesía a Isla Gorriti. No hace falta experiencia.'] }
+      en: ['Punta del Este', 'January 8–11 · $700', 'Four days of SUP, beach and sunsets.'],
+      es: ['Punta del Este', '8 al 11 de enero · $700', 'Cuatro días de SUP, playa y atardeceres.'] }
   };
   var A = {
-    alone: { en: ['Arriving and not knowing anyone', 'Many arrive on their own. By the second day you share the table, the boards and the photos.'], es: ['Llegar y no conocer a nadie', 'Muchas llegan solas. Al segundo día ya comparten la mesa, las tablas y las fotos.'] },
-    fit: { en: ['Not fitting in, or being the oldest', 'We’ve had women in their 20s and in their 60s on the same trip. Everyone comes with her own story, and that’s the best part.'], es: ['No encajar, o ser la más grande', 'En un mismo viaje hubo chicas de 20 y mujeres de 60. Cada una llega con su historia, y eso es lo más lindo.'] },
-    body: { en: ['Not being fit enough, or not knowing how', 'You go at your own pace, and you’re taught from the very beginning. If one day you’d rather stay on the sand, that’s fine too.'], es: ['Que no te dé el físico, o no saber', 'Vas a tu ritmo y te enseñan desde cero. Y si un día preferís quedarte en la arena, también está bien.'] },
-    time: { en: ['The dates', 'If the group dates don’t work, with Surf Week you choose when.'], es: ['Las fechas', 'Si las fechas del grupo no te dan, con Surf Week elegís vos cuándo.'] },
-    money: { en: ['The budget', 'You book with a deposit and pay the rest when you arrive. Surf Week starts at $790.'], es: ['La plata', 'Reservás con una seña y el resto lo pagás al llegar. Surf Week arranca en $790.'] },
-    travel: { en: ['The journey', 'We help you choose your flights, tell you how to get here step by step, and we’re waiting for you when you arrive.'], es: ['El viaje en sí', 'Te ayudamos a elegir los vuelos, te contamos paso a paso cómo llegar y te esperamos cuando llegás.'] }
+    alone: { en: 'Many come alone. They leave with friends.', es: 'Muchas vienen solas. Se van con amigas.' },
+    body: { en: 'You learn from zero, at your own pace.', es: 'Aprendés desde cero y a tu ritmo.' },
+    travel: { en: 'On our last trip, some flew alone for the first time. We help you with everything.', es: 'En el último viaje, algunas volaron solas por primera vez. Te ayudamos con todo.' },
+    time: { en: 'With Surf Week you choose the dates.', es: 'Con Surf Week la fecha la elegís vos.' },
+    money: { en: 'You book with a deposit and pay the rest when you arrive.', es: 'Reservás con una seña y el resto al llegar.' }
   };
   var M = {
-    nobody: ['You don’t need to wait for anyone. The group is here.', 'No hace falta que esperes a nadie. El grupo ya está.'],
-    kids: ['For years you took care of everyone. This one is for you.', 'Durante años te ocupaste de todos. Este es para vos.'],
-    'new': ['A good way to start: by the sea, with people who get you.', 'Una linda forma de empezar: en el mar y con gente que te entiende.'],
-    world: ['One more for your list, and this time with company.', 'Uno más para tu lista, y esta vez acompañada.'],
-    friends: ['Come together, and leave with a few more friends.', 'Vengan juntas y vuelvan con algunas amigas más.'],
-    partner: ['A week for the two of you, at your own rhythm.', 'Unos días para los dos, a su ritmo.']
-  };
-  var F = {
-    en: ['Your first time', 'On our last trip there were women who had never snorkeled, never left their country or never taken a plane alone. They did it all.'],
-    es: ['Tu primera vez', 'En el último viaje vinieron chicas que nunca habían hecho snorkel, salido de su país o subido solas a un avión. Lo hicieron todo.']
+    nobody: ['The group is already here.', 'El grupo ya está.'],
+    kids: ['You took care of everyone. This one is for you.', 'Te ocupaste de todos. Este es para vos.'],
+    'new': ['The sea is a good place to start.', 'El mar es un buen lugar para empezar.'],
+    world: ['One more for your list.', 'Uno más para tu lista.'],
+    friends: ['Come together, leave with more.', 'Vengan juntas, vuelvan con más.'],
+    partner: ['Just the two of you, by the sea.', 'Ustedes dos y el mar.']
   };
   var U = {
-    en: { kick: 'Five quick questions', h: 'Which trip is for you?', p: 'Tell us a bit about you and we’ll show you the one that fits best.', go: 'Start', next: 'Next', back: 'Back', of: ' of ', many: 'Choose as many as you like.', res: 'Your trip', see: 'See the trip', wa: 'Message Juli', again: 'Start again' },
-    es: { kick: 'Cinco preguntas cortitas', h: 'Qué viaje es para vos?', p: 'Contanos un poco de vos y te mostramos el que mejor te queda.', go: 'Empezar', next: 'Seguir', back: 'Volver', of: ' de ', many: 'Podés elegir más de una.', res: 'Tu viaje', see: 'Ver el viaje', wa: 'Escribirle a Juli', again: 'Empezar de nuevo' }
+    en: { kick: '3 questions, 20 seconds', h: 'Which trip is for you?', go: 'Start', next: 'Next', back: 'Back', of: ' of ', many: 'Choose as many as you like.', res: 'Your trip', see: 'See the trip', wa: 'Message Juli', again: 'Start again' },
+    es: { kick: '3 preguntas, 20 segundos', h: 'Qué viaje es para vos?', go: 'Empezar', next: 'Seguir', back: 'Volver', of: ' de ', many: 'Podés elegir más de una.', res: 'Tu viaje', see: 'Ver el viaje', wa: 'Escribirle a Juli', again: 'Empezar de nuevo' }
   };
   var root = document.getElementById('qz'), step = -1, ans = {}, lang = 'en';
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
@@ -121,8 +103,8 @@
 
   function el(tag, props, text) { var n = document.createElement(tag); for (var k in props || {}) n.setAttribute(k, props[k]); if (text != null) n.textContent = text; return n; }
   function pick() {
-    if (puntaOpen && (ans.when === 'jan' || (ans.want === 'sup' && ans.when === 'any'))) return 'punta';
-    if (ans.when === 'own' || ans.who === 'partner') return 'week';
+    if (puntaOpen && ans.when === 'jan') return 'punta';
+    if (ans.when === 'own' || (ans.fear === 'time' && ans.when === 'any') || ans.who === 'partner') return 'week';
     return 'easter';
   }
   function label(q, v) { return q.o.filter(function (o) { return [].concat(v).indexOf(o[0]) > -1; }).map(function (o) { return lang === 'en' ? o[1] : o[2]; }).join(', '); }
@@ -133,7 +115,7 @@
     var h;
     if (step === -1) {
       root.append(el('img', { 'class': 'qz-cover', src: 'assets/img/punta/grupo.jpg', alt: '' }), el('span', { 'class': 'mono' }, u.kick));
-      h = el('h1', { tabindex: -1 }, u.h); root.append(h, el('p', {}, u.p));
+      h = el('h1', { tabindex: -1 }, u.h); root.append(h);
       var b = el('button', { 'class': 'btn btn-primary' }, u.go); b.onclick = function () { step = 0; render(true); }; root.append(b);
     } else if (step < Q.length) {
       var q = Q[step], bar = el('div', { 'class': 'qz-bar' }), s = el('span'); s.style.width = ((step + 1) / Q.length * 100) + '%'; bar.append(s);
@@ -160,9 +142,7 @@
       var t = T[pick()], c = t[lang];
       root.append(el('img', { 'class': 'qz-cover', src: t.img, alt: '' }), el('span', { 'class': 'mono' }, u.res));
       h = el('h2', { tabindex: -1 }, c[0]); root.append(h, el('p', { 'class': 'qz-me' }, M[ans.who][lang === 'en' ? 0 : 1]), el('p', { 'class': 'qz-facts' }, c[1]), el('p', {}, c[2]));
-      var f = (ans.fear || []).filter(function (x) { return A[x] && !(x === 'time' && t === T.week); });
-      var first = (ans.first || []).some(function (x) { return x !== 'none'; });
-      if (f.length || first) { var d = el('div', { 'class': 'qz-ans' }); if (first) d.append(el('h3', {}, F[lang][0]), el('p', {}, F[lang][1])); f.forEach(function (x) { d.append(el('h3', {}, A[x][lang][0]), el('p', {}, A[x][lang][1])); }); root.append(d); }
+      if (A[ans.fear] && !(ans.fear === 'time' && t === T.week)) root.append(el('p', { 'class': 'qz-ans' }, A[ans.fear][lang]));
       var msg = (lang === 'en' ? 'Hi Juli! I took the quiz and got: ' : 'Hola Juli! Hice el quiz y me salió: ') + c[0] + '\n\n' + Q.map(function (q) { return '• ' + q[lang] + ' ' + label(q, ans[q.id]); }).join('\n');
       var r = el('div', { 'class': 'qz-row' });
       r.append(el('a', { 'class': 'btn btn-primary', href: t.url }, u.see), el('a', { 'class': 'btn btn-whatsapp', href: WA + encodeURIComponent(msg), target: '_blank', rel: 'noopener noreferrer' }, u.wa));
