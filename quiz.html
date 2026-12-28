@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Which Trip Is For You? | SUP Aventura</title>
-<meta name="description" content="Three quick questions to find your trip: surf in Santa Teresa, SUP in Punta del Este, or a week on your own dates. Come solo, with friends or as a couple." />
+<title>What’s Your Plan? | SUP Aventura</title>
+<meta name="description" content="Three quick questions to find your plan: a trip, a day on the water or a ceremony with SUP Aventura." />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,45 +48,52 @@
   var WA = 'https://wa.me/50683941825?text=';
   var puntaOpen = new Date() < new Date('2027-01-08T00:00:00-03:00');
   var Q = [
-    { id: 'who', en: 'How do you travel?', es: 'Cómo viajás?', o: [
-      ['solo', 'On my own', 'Por mi cuenta'],
-      ['friends', 'With friends', 'Con amigas o amigos'],
-      ['partner', 'With my partner', 'En pareja'],
-      ['family', 'With family', 'En familia'],
-      ['unsure', 'I’m deciding', 'Lo estoy viendo'] ] },
-    { id: 'fear', en: 'What would you like to know?', es: 'Qué te gustaría saber?', o: [
-      ['alone', 'Can I come on my own?', 'Puedo ir por mi cuenta?'],
-      ['body', 'Can I start from zero?', 'Puedo empezar de cero?'],
-      ['travel', 'How do I get there?', 'Cómo llego?'],
-      ['time', 'Can I choose the dates?', 'Puedo elegir la fecha?'],
-      ['money', 'How do I book?', 'Cómo se reserva?'],
-      ['none', 'I’m ready, let’s go!', 'Ya estoy, quiero ir!'] ] },
-    { id: 'when', en: 'When?', es: 'Cuándo?', o: (puntaOpen ? [['jan', 'Now, in January', 'Ahora en enero']] : []).concat([
-      ['mar', 'March', 'Marzo'],
-      ['own', 'I’ll pick my dates', 'Elijo yo la fecha'],
-      ['any', 'I’m flexible', 'Me adapto'] ]) }
+    { id: 'want', en: 'What do you feel like doing?', es: 'Qué tenés ganas de hacer?', o: [
+      ['surf', 'Surf, jungle and adventure', 'Surf, jungla y aventura'],
+      ['sup', 'Paddling and sunsets', 'Remar y ver atardeceres'],
+      ['yoga', 'Yoga, on land or on the water', 'Yoga, en tierra o en el agua'],
+      ['moon', 'Ceremonies: cacao, full moon, new moon', 'Ceremonias: cacao, luna llena, luna nueva'],
+      ['all', 'A bit of everything', 'Un poco de todo'] ] },
+    { id: 'time', en: 'How much time do you have?', es: 'Cuánto tiempo tenés?', o: [
+      ['day', 'A few hours or a day', 'Unas horas o un día'],
+      ['days', 'A long weekend', 'Un finde largo'],
+      ['week', 'A whole week', 'Una semana entera'] ] },
+    { id: 'where', en: 'Where are you?', es: 'Dónde estás?', o: [
+      ['ar', 'Argentina or Uruguay', 'Argentina o Uruguay'],
+      ['cr', 'Costa Rica', 'Costa Rica'],
+      ['other', 'Somewhere else', 'En otro lugar'] ] }
   ];
+  var ST = { en: 'Private, on the beach or where you’re staying.', es: 'Privada, en la playa o donde te estés quedando.' };
+  // url = página del plan; sin url, el botón principal es "Avisame de la próxima"
   var T = {
-    easter: { img: 'assets/img/costa-rica-2027/surf-grupo.jpg', url: 'costa-rica-2027.html',
-      en: ['Santa Teresa, women’s week', 'March 20–27 · from $1,600', 'A week of surf, yoga and jungle. Meals included.'],
-      es: ['Santa Teresa, semana de mujeres', '20 al 27 de marzo · desde $1,600', 'Una semana de surf, yoga y jungla. Comidas incluidas.'] },
+    easter: { img: 'assets/img/costa-rica-2027/surf-grupo.jpg', url: 'costa-rica-2027.html', alt: 'surf-week.html',
+      en: ['Santa Teresa, women’s week', 'March 20–27 · from $1,600', 'Surf, ATVs, waterfalls, SUP yoga and cacao. Meals included.'],
+      es: ['Santa Teresa, semana de mujeres', '20 al 27 de marzo · desde $1,600', 'Surf, cuatris, cascadas, SUP yoga y cacao. Comidas incluidas.'] },
+    punta: { img: 'assets/img/punta/banner.jpg', url: 'punta-del-este-2027.html',
+      en: ['Punta del Este', 'January 8–11 · $700', 'Four days of paddling, pilates, beach and sunsets.'],
+      es: ['Punta del Este', '8 al 11 de enero · $700', 'Cuatro días de remar, pilates, playa y atardeceres.'] },
+    delta: { img: 'assets/img/community/delta-girls.jpg',
+      en: ['A day in the Delta', 'Buenos Aires · next date coming soon', 'Paddling, SUP yoga, sunrises and full moons on the islands.'],
+      es: ['Un día en el Delta', 'Buenos Aires · próxima fecha pronto', 'Remada, SUP yoga, amaneceres y lunas llenas en las islas.'] },
+    moon: { img: 'assets/img/community/women-circle.jpg',
+      en: ['A ceremony with Juli', 'Argentina · next date coming soon', 'Cacao, full moon or new moon, wherever we are.'],
+      es: ['Una ceremonia con Juli', 'Argentina · próxima fecha pronto', 'Cacao, luna llena o luna nueva, donde nos encuentre.'] },
+    cacao: { img: 'assets/img/cereomy.jpeg', url: 'cacao.html',
+      en: ['Cacao & sound healing', 'Santa Teresa · $90 for 1 or 2 people', ST.en],
+      es: ['Cacao y sound healing', 'Santa Teresa · $90 para 1 o 2 personas', ST.es] },
+    yoga: { img: 'assets/img/prtivate and group yoga.jpeg', url: 'yoga.html',
+      en: ['Beach yoga with handpan', 'Santa Teresa · $75 for up to 3 people', ST.en],
+      es: ['Yoga en la playa con handpan', 'Santa Teresa · $75 hasta 3 personas', 'Privado, en la playa o donde te estés quedando.'] },
+    sup: { img: 'assets/img/sup.jpeg', url: 'sup-yoga.html',
+      en: ['Sunset SUP yoga', 'Mal País · $75 per person', 'Two hours on the water, boards included.'],
+      es: ['SUP yoga al atardecer', 'Mal País · $75 por persona', 'Dos horas en el agua, con tablas incluidas.'] },
     week: { img: 'assets/img/costa-rica-2027/cabana-hamaca.jpg', url: 'surf-week.html',
       en: ['Your own week in Santa Teresa', 'Your dates · from $790', 'Surf, yoga and cacao, whenever you want.'],
-      es: ['Tu semana en Santa Teresa', 'Tus fechas · desde $790', 'Surf, yoga y cacao, cuando vos quieras.'] },
-    punta: { img: 'assets/img/punta/banner.jpg', url: 'punta-del-este-2027.html',
-      en: ['Punta del Este', 'January 8–11 · $700', 'Four days of SUP, beach and sunsets.'],
-      es: ['Punta del Este', '8 al 11 de enero · $700', 'Cuatro días de SUP, playa y atardeceres.'] }
-  };
-  var A = {
-    alone: { en: 'Yes! Many people come on their own and leave with friends.', es: 'Sí! Mucha gente viene por su cuenta y vuelve con amigos nuevos.' },
-    body: { en: 'All you need is the desire. We teach you from your very first wave.', es: 'Con las ganas alcanza. Te enseñamos desde la primera ola.' },
-    travel: { en: 'We help you with flights and every step until you’re here.', es: 'Te ayudamos con los vuelos y con cada paso hasta que llegues.' },
-    time: { en: 'With Surf Week, yes: you arrive any day you want.', es: 'Con Surf Week, sí: llegás el día que quieras.' },
-    money: { en: 'You book with a deposit and pay the rest when you arrive.', es: 'Reservás con una seña y el resto al llegar.' }
+      es: ['Tu semana en Santa Teresa', 'Tus fechas · desde $790', 'Surf, yoga y cacao, cuando vos quieras.'] }
   };
   var U = {
-    en: { kick: '3 questions, 20 seconds', h: 'Which trip is for you?', go: 'Start', next: 'Next', back: 'Back', of: ' of ', many: 'Choose as many as you like.', res: 'Your trip', alt: 'Other dates or a mixed trip? See Surf Week', see: 'See the trip', wa: 'Message Juli', again: 'Start again' },
-    es: { kick: '3 preguntas, 20 segundos', h: 'Qué viaje es para vos?', go: 'Empezar', next: 'Seguir', back: 'Volver', of: ' de ', many: 'Podés elegir más de una.', res: 'Tu viaje', alt: 'Otra fecha o viaje mixto? Mirá Surf Week', see: 'Ver el viaje', wa: 'Escribirle a Juli', again: 'Empezar de nuevo' }
+    en: { kick: '3 questions, 20 seconds', h: 'What’s your plan?', tell: 'Tell me about the next one', go: 'Start', next: 'Next', back: 'Back', of: ' of ', many: 'Choose as many as you like.', res: 'Your plan', alt: 'Other dates or a mixed trip? See Surf Week', see: 'See it', wa: 'Message Juli', again: 'Start again' },
+    es: { kick: '3 preguntas, 20 segundos', h: 'Cuál es tu plan?', tell: 'Avisame de la próxima', go: 'Empezar', next: 'Seguir', back: 'Volver', of: ' de ', many: 'Podés elegir más de una.', res: 'Tu plan', alt: 'Otra fecha o viaje mixto? Mirá Surf Week', see: 'Verlo', wa: 'Escribirle a Juli', again: 'Empezar de nuevo' }
   };
   var root = document.getElementById('qz'), step = -1, ans = {}, lang = 'en';
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
@@ -94,9 +101,14 @@
 
   function el(tag, props, text) { var n = document.createElement(tag); for (var k in props || {}) n.setAttribute(k, props[k]); if (text != null) n.textContent = text; return n; }
   function pick() {
-    if (puntaOpen && ans.when === 'jan') return 'punta';
-    if (ans.when === 'own' || (ans.fear === 'time' && ans.when === 'any') || ans.who === 'partner' || ans.who === 'family') return 'week';
-    return 'easter';
+    var w = ans.want, t = ans.time, p = ans.where;
+    if (t === 'week') return p === 'cr' ? 'week' : 'easter';
+    if (t === 'days' && p !== 'cr') {
+      if (puntaOpen && (p === 'ar' || w === 'sup')) return 'punta';
+      return p === 'ar' ? (w === 'moon' ? 'moon' : 'delta') : 'week';
+    }
+    if (p === 'ar') return w === 'moon' ? 'moon' : 'delta';
+    return { surf: 'sup', sup: 'sup', yoga: 'yoga', moon: 'cacao', all: 'cacao' }[w];
   }
   function label(q, v) { return q.o.filter(function (o) { return [].concat(v).indexOf(o[0]) > -1; }).map(function (o) { return lang === 'en' ? o[1] : o[2]; }).join(', '); }
 
@@ -133,11 +145,12 @@
       var t = T[pick()], c = t[lang];
       root.append(el('img', { 'class': 'qz-cover', src: t.img, alt: '' }), el('span', { 'class': 'mono' }, u.res));
       h = el('h2', { tabindex: -1 }, c[0]); root.append(h, el('p', { 'class': 'qz-facts' }, c[1]), el('p', {}, c[2]));
-      if (A[ans.fear]) root.append(el('p', { 'class': 'qz-ans' }, A[ans.fear][lang]));
-      if (t === T.easter) { var alt = el('p'); alt.append(el('a', { href: 'surf-week.html', style: 'text-decoration:underline;text-underline-offset:4px' }, u.alt)); root.append(alt); }
+      if (t.alt) { var alt = el('p'); alt.append(el('a', { href: t.alt, style: 'text-decoration:underline;text-underline-offset:4px' }, u.alt)); root.append(alt); }
       var msg = (lang === 'en' ? 'Hi Juli! I took the quiz and got: ' : 'Hola Juli! Hice el quiz y me salió: ') + c[0] + '\n\n' + Q.map(function (q) { return '• ' + q[lang] + ' ' + label(q, ans[q.id]); }).join('\n');
       var r = el('div', { 'class': 'qz-row' });
-      r.append(el('a', { 'class': 'btn btn-primary', href: t.url }, u.see), el('a', { 'class': 'btn btn-whatsapp', href: WA + encodeURIComponent(msg), target: '_blank', rel: 'noopener noreferrer' }, u.wa));
+      var wa = WA + encodeURIComponent(msg);
+      if (t.url) r.append(el('a', { 'class': 'btn btn-primary', href: t.url }, u.see));
+      r.append(el('a', { 'class': 'btn btn-whatsapp', href: wa, target: '_blank', rel: 'noopener noreferrer' }, t.url ? u.wa : u.tell));
       var ag = el('button', { 'class': 'qz-back', type: 'button' }, u.again); ag.onclick = function () { step = -1; ans = {}; render(true); }; r.append(ag); root.append(r);
     }
     if (focus) { window.scrollTo(0, 0); h.focus({ preventScroll: true }); }
